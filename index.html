@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domorefun — Aplikasi Wahana, Tiket & Reservasi Dofun</title>
+  <meta name="description" content="Pesan tiket masuk Dofun, atur Timed Entry wahana, pantau antrean live, reservasi tempat makan, dan kirim laporan secara online di Domorefun." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===================================================
+       PUBLIC & VISITOR VIEW
+       =================================================== -->
+  <div id="publicView">
+    <!-- OUTER ROUNDED SKY-BLUE HERO -->
+    <div class="hero-shell" id="beranda">
+      <header class="hero">
+        <img src="assets/hero-sky.jpg" alt="Langit biru cerah dengan awan lembut" class="hero-bg-img" onerror="this.style.display='none'" />
+        <div class="hero-overlay"></div>
+
+        <!-- NAVBAR -->
+        <nav class="navbar" aria-label="Navigasi utama">
+          <a href="#beranda" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 17L9 7L12 13L15 7L20 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="5" r="2" fill="#dcff65"/>
+              </svg>
+            </span>
+            Domorefun
+          </a>
+
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#wahana">Wahana</a></li>
+            <li><a href="#tiket">Tiket</a></li>
+            <li><a href="#makan">Makan</a></li>
+            <li><a href="#riwayat">Riwayat</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <button type="button" class="btn btn-glass-light btn-sm" id="btnOpenAdmin">Admin</button>
+            <div id="navAuthArea">
+              <button type="button" class="btn btn-lime btn-sm" id="btnOpenLogin">Masuk</button>
+            </div>
+            <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Buka menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+              </svg>
+            </button>
+          </div>
+        </nav>
+
+        <!-- HERO HEADLINE -->
+        <div class="hero-content">
+          <h1 class="hero-title">
+            Keseruan tanpa batas<br />di wahana Domorefun
+          </h1>
+          <p class="hero-subtitle">
+            Versi web modern dari aplikasi Dofun — beli tiket masuk, atur Timed Entry wahana, pantau antrean real-time, dan reservasi tempat makan dari perangkat apa pun.
+          </p>
+          <div class="hero-ctas">
+            <a href="#wahana" class="btn btn-glass-dark">Lihat Wahana</a>
+            <a href="#tiket" class="btn btn-lime-arrow">
+              Beli Tiket
+              <span class="btn-arrow-circle" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3D CURVED PANORAMIC CARD CAROUSEL -->
+        <div class="hero-carousel-wrap">
+          <div class="hero-carousel-stage">
+            <div class="hero-carousel-track" id="heroCarousel">
+              <div class="arc-card" data-jump="#wahana">
+                <div>
+                  <span class="arc-label">Antrean Live</span>
+                  <div class="arc-big-num" id="arcQueueAvg">18 mnt</div>
+                </div>
+                <div class="arc-mini-bars" aria-hidden="true">
+                  <span style="height:46%"></span>
+                  <span style="height:68%"></span>
+                  <span style="height:40%"></span>
+                  <span style="height:95%"></span>
+                  <span style="height:62%"></span>
+                </div>
+              </div>
+
+              <div class="arc-card" data-jump="#tiket">
+                <div>
+                  <span class="arc-label">Tiket Masuk Dofun</span>
+                  <div class="arc-big-num">Rp 50rb</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <div style="display:flex;justify-content:space-between;font-size:0.74rem;background:#f4f5f7;padding:6px 8px;border-radius:8px;">
+                    <span>Kode</span><strong>DF-PASS</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.74rem;background:#f2ffd0;padding:6px 8px;border-radius:8px;">
+                    <span>Status</span><strong>Aktif</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="arc-card photo" data-jump="#wahana">
+                <img src="assets/roller-coaster.jpg" alt="Roller Coaster Domorefun" onerror="this.style.display='none'" />
+                <span class="arc-mini-badge">Favorit #1</span>
+                <div class="arc-photo-overlay">
+                  <strong style="font-size:0.95rem;">Roller Coaster</strong>
+                  <span style="font-size:0.72rem;opacity:0.86;">Timed Entry · Rp 10rb</span>
+                </div>
+              </div>
+
+              <div class="arc-card photo" data-jump="#wahana">
+                <img src="assets/ombak-banyu.jpg" alt="Ombak Banyu Domorefun" onerror="this.style.display='none'" />
+                <span class="arc-mini-badge">Buka</span>
+                <div class="arc-photo-overlay">
+                  <strong style="font-size:0.95rem;">Ombak Banyu</strong>
+                  <span style="font-size:0.72rem;opacity:0.86;">Wahana Air · Seru</span>
+                </div>
+              </div>
+
+              <div class="arc-card dark" data-jump="#tiket">
+                <span class="arc-label"><span class="arc-dot"></span>Domorefun Digital</span>
+                <div style="font-size:0.96rem;font-weight:600;line-height:1.35;">
+                  Pesan <span style="color:var(--lime);">Timed Entry</span> cepat tanpa antre panjang di loket.
+                </div>
+                <span class="arc-label">TE5006 · Kelompok 1</span>
+              </div>
+
+              <div class="arc-card sky-glass" data-jump="#makan">
+                <div class="arc-plus-circle">+</div>
+                <strong style="font-size:0.95rem;">Reservasi Makan</strong>
+                <span style="font-size:0.74rem;opacity:0.88;margin-top:4px;">Dofun Resto & Snack Corner</span>
+              </div>
+
+              <div class="arc-card" data-jump="#makan">
+                <div>
+                  <span class="arc-label">Total Meja Tersedia</span>
+                  <div class="arc-big-num" id="arcMejaTotal">32+</div>
+                </div>
+                <div style="font-size:0.76rem;color:var(--muted);line-height:1.4;">
+                  Konfirmasi otomatis nomor meja & jadwal makanmu.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-rating">
+            Dipercaya pengunjung Domorefun · Rating <strong>4.9/5</strong> dari 4.900+ ulasan
+            <div class="stars" aria-label="Rating 5 bintang">★★★★★</div>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- MARQUEE STRIP -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-icon">🎢</span>Roller Coaster</span>
+        <span class="marquee-item"><span class="marquee-icon">🌊</span>Ombak Banyu</span>
+        <span class="marquee-item"><span class="marquee-icon">⛵</span>Kora Kora</span>
+        <span class="marquee-item"><span class="marquee-icon">👻</span>Rumah Hantu</span>
+        <span class="marquee-item"><span class="marquee-icon">🍽️</span>Dofun Resto</span>
+        <span class="marquee-item"><span class="marquee-icon">🍿</span>Snack Corner</span>
+        <span class="marquee-item"><span class="marquee-icon">🎟️</span>Timed Entry</span>
+        <span class="marquee-item"><span class="marquee-icon">⚡</span>E-Ticket Dofun</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="marquee-item"><span class="marquee-icon">🎢</span>Roller Coaster</span>
+        <span class="marquee-item"><span class="marquee-icon">🌊</span>Ombak Banyu</span>
+        <span class="marquee-item"><span class="marquee-icon">⛵</span>Kora Kora</span>
+        <span class="marquee-item"><span class="marquee-icon">👻</span>Rumah Hantu</span>
+        <span class="marquee-item"><span class="marquee-icon">🍽️</span>Dofun Resto</span>
+        <span class="marquee-item"><span class="marquee-icon">🍿</span>Snack Corner</span>
+        <span class="marquee-item"><span class="marquee-icon">🎟️</span>Timed Entry</span>
+        <span class="marquee-item"><span class="marquee-icon">⚡</span>E-Ticket Dofun</span>
+      </div>
+    </div>
+
+    <!-- EDITORIAL ABOUT & BENTO STATS -->
+    <section class="section" id="tentang">
+      <div class="container">
+        <div class="editorial-head">
+          <div class="eyebrow">Tentang Domorefun</div>
+          <h2 class="editorial-title">
+            Platform taman hiburan digital<br />
+            untuk pengalaman
+            <span class="inline-pill-icon blue" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            lebih cepat<br />
+            <span class="muted-line">dan</span>
+            <span class="inline-pill-icon lime" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2L12 16.5 5.7 21l2.3-7.2-6-4.4h7.6z"/></svg>
+            </span>
+            <span class="muted-line">lebih menyenangkan</span>
+          </h2>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Col 1: Photo Card -->
+          <div class="bento-card bento-photo-card">
+            <img src="assets/roller-coaster.jpg" alt="Roller Coaster Domorefun" onerror="this.style.display='none'" />
+            <div class="bento-photo-top">
+              <span class="bento-wordmark">DOFUN</span>
+              <span class="bento-icon-badge" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <line x1="6" y1="18" x2="6" y2="12"/><line x1="12" y1="18" x2="12" y2="6"/><line x1="18" y1="18" x2="18" y2="9"/>
+                </svg>
+              </span>
+            </div>
+            <div class="bento-inner-white">
+              <div class="bento-stat-xl" id="bentoWahanaCount">4+</div>
+              <p class="bento-desc">Wahana unggulan lengkap dengan info antrean, estimasi waktu tunggu, dan status buka live.</p>
+            </div>
+          </div>
+
+          <!-- Col 2: Soft Gray Card -->
+          <div class="bento-card bento-light-card">
+            <div>
+              <div class="bento-kicker">Akses web untuk semua pengunjung</div>
+              <div class="bento-stat-xl">100%</div>
+            </div>
+            <div>
+              <div class="avatar-stack" aria-hidden="true">
+                <span class="avatar-dot" style="background:#0073c6;">BS</span>
+                <span class="avatar-dot" style="background:#0b0f14;">SM</span>
+                <span class="avatar-dot" style="background:#16a34a;">AR</span>
+                <span class="avatar-dot" style="background:#f59e0b;">DN</span>
+              </div>
+              <p class="bento-desc" style="color:var(--ink-soft);">
+                “Seluruh fitur dari aplikasi C Domorefun kini hadir di web dengan tampilan modern. Beli tiket, reservasi makan, dan pantau laporan jadi jauh lebih praktis.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Col 3: Lime + Dark Stack -->
+          <div class="bento-stack">
+            <div class="bento-card bento-lime-card">
+              <div>
+                <div class="bento-kicker">Tiket Masuk All-in Dofun</div>
+                <div class="bento-stat-xl">Rp 50rb</div>
+              </div>
+              <p class="bento-desc" style="color:rgba(11,15,20,0.75);">
+                Dapatkan kode e-ticket instan (format <strong>DF</strong>) atau pesan Timed Entry wahana (format <strong>TE</strong>) mulai Rp 10rb.
+              </p>
+            </div>
+
+            <div class="bento-card bento-dark-card">
+              <div>
+                <div style="font-size:0.84rem;color:rgba(255,255,255,0.74);">Meja Tempat Makan</div>
+                <div style="font-size:0.74rem;color:var(--lime);" id="bentoRestoCount">2 restoran aktif</div>
+              </div>
+              <div class="bento-stat-xl" id="bentoMejaCount">32+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAHANA & PENCARIAN SECTION -->
+    <section class="section section-alt" id="wahana">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Pencarian & Status Wahana</div>
+            <h2 class="section-title">Jelajahi wahana favoritmu</h2>
+            <p class="section-desc">Cari nama wahana, cek status operasional, jumlah antrean, estimasi menit, dan langsung pesan Timed Entry.</p>
+          </div>
+          <div style="font-size:0.82rem;color:var(--muted);font-weight:600;" id="wahanaSummaryCount">4 wahana terdaftar</div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/>
+            </svg>
+            <input type="search" id="searchWahana" class="search-input" placeholder="Cari wahana (mis. Roller Coaster, Ombak...)" />
+          </div>
+
+          <div class="filter-pills" role="tablist" aria-label="Filter status wahana">
+            <button type="button" class="filter-pill active" data-filter="Semua">Semua</button>
+            <button type="button" class="filter-pill" data-filter="Buka">Buka</button>
+            <button type="button" class="filter-pill" data-filter="Maintenance">Maintenance</button>
+          </div>
+        </div>
+
+        <div class="wahana-grid" id="wahanaGrid"></div>
+      </div>
+    </section>
+
+    <!-- PEMBELIAN TIKET DOFUN & TIMED ENTRY -->
+    <section class="section" id="tiket">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Tiket & Timed Entry</div>
+            <h2 class="section-title">Pesan e-ticket dalam hitungan detik</h2>
+            <p class="section-desc">Pilih tiket masuk utama Dofun (Rp 50.000) atau jadwal Timed Entry wahana agar bebas antre panjang.</p>
+          </div>
+        </div>
+
+        <div class="ticket-split">
+          <div class="card">
+            <div class="mode-switch" role="tablist" aria-label="Jenis tiket">
+              <button type="button" class="mode-btn active" id="modeDofun" data-mode="dofun">Tiket Masuk Dofun</button>
+              <button type="button" class="mode-btn" id="modeTimed" data-mode="timed">Timed Entry Wahana</button>
+            </div>
+
+            <form id="ticketForm" class="form-grid" novalidate>
+              <div class="form-group full hidden" id="timedWahanaGroup">
+                <label class="form-label" for="ticketWahana">Pilih Wahana (hanya status Buka)</label>
+                <select id="ticketWahana" class="form-control"></select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ticketTanggal">Tanggal Kunjungan</label>
+                <input type="date" id="ticketTanggal" class="form-control" required />
+              </div>
+
+              <div class="form-group hidden" id="timedJamGroup">
+                <label class="form-label" for="ticketJam">Jam Masuk Timed Entry</label>
+                <input type="time" id="ticketJam" class="form-control" value="11:00" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ticketJumlah">Jumlah Tiket</label>
+                <div class="qty-stepper">
+                  <button type="button" id="qtyMinus" aria-label="Kurangi tiket">−</button>
+                  <input type="number" id="ticketJumlah" min="1" max="50" value="1" />
+                  <button type="button" id="qtyPlus" aria-label="Tambah tiket">+</button>
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <div class="booking-summary">
+                  <div>
+                    <div style="font-size:0.78rem;color:var(--muted);font-weight:600;" id="summaryLabel">Total pembelian (1 × Rp 50.000)</div>
+                    <div class="summary-price" id="summaryTotal">Rp 50.000</div>
+                  </div>
+                  <button type="submit" class="btn btn-lime-arrow">
+                    Konfirmasi Beli
+                    <span class="btn-arrow-circle" aria-hidden="true">↗</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- LIVE E-TICKET PREVIEW -->
+          <div class="eticket-pass" aria-label="Pratinjau e-ticket">
+            <div>
+              <div class="eticket-top">
+                <span style="font-weight:800;font-size:1.05rem;letter-spacing:-0.02em;">DOMOREFUN PASS</span>
+                <span class="eticket-chip" id="previewJenis">Dofun Gate</span>
+              </div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.68);text-transform:uppercase;letter-spacing:0.08em;">Pratinjau Kode Tiket</div>
+              <div class="eticket-code-box" id="previewKode">DF2026XXX</div>
+              <div style="font-size:0.86rem;color:rgba(255,255,255,0.85);" id="previewWahana">Tiket Masuk Utama Domorefun</div>
+            </div>
+
+            <div class="eticket-divider"></div>
+
+            <div>
+              <div class="eticket-meta">
+                <div>
+                  <span>Pemilik</span>
+                  <strong id="previewPemilik">Tamu (Login dulu)</strong>
+                </div>
+                <div>
+                  <span>Tanggal</span>
+                  <strong id="previewTanggal">-</strong>
+                </div>
+                <div>
+                  <span>Jam Masuk</span>
+                  <strong id="previewJam">-</strong>
+                </div>
+                <div>
+                  <span>Total & Jumlah</span>
+                  <strong id="previewTotal">1 Tiket · Rp 50.000</strong>
+                </div>
+              </div>
+
+              <div class="eticket-qr-row">
+                <div class="qr-grid" id="previewQr" aria-hidden="true"></div>
+                <div style="font-size:0.78rem;line-height:1.45;color:rgba(255,255,255,0.82);">
+                  <strong style="color:#fff;display:block;margin-bottom:2px;">Siap Divalidasi Admin</strong>
+                  Tunjukkan kode tiket ini pada menu Validasi Tiket Pengunjung di pintu masuk.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVASI TEMPAT MAKAN -->
+    <section class="section section-alt" id="makan">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Reservasi Tempat Makan</div>
+            <h2 class="section-title">Istirahat & santap nyaman di Dofun</h2>
+            <p class="section-desc">Pilih restoran favoritmu, cek sisa meja tersedia sesuai jadwal, dan dapatkan nomor meja otomatis.</p>
+          </div>
+        </div>
+
+        <div class="dining-layout">
+          <div>
+            <div class="resto-banner">
+              <img src="assets/dofun-resto.svg" alt="Suasana Dofun Resto" onerror="this.style.display='none'" />
+              <div class="resto-banner-cap">
+                <strong style="font-size:1.25rem;">Dofun Culinary Area</strong>
+                <span style="font-size:0.86rem;opacity:0.9;">Tersedia pilihan menu keluarga, minuman segar, dan snack cepat saji.</span>
+              </div>
+            </div>
+            <div class="resto-list" id="restoList"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:6px;">Form Reservasi Meja</h3>
+            <p style="font-size:0.86rem;color:var(--muted);margin-bottom:20px;">
+              Restoran dipilih: <strong id="selectedRestoLabel" style="color:var(--ink);">-</strong>
+            </p>
+            <form id="reservasiForm" class="form-grid" novalidate>
+              <input type="hidden" id="resRestoName" />
+              <div class="form-group">
+                <label class="form-label" for="resTanggal">Tanggal</label>
+                <input type="date" id="resTanggal" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="resJam">Jam Makan</label>
+                <input type="time" id="resJam" class="form-control" value="12:30" required />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="resOrang">Jumlah Orang</label>
+                <input type="number" id="resOrang" class="form-control" min="1" max="30" value="2" required />
+              </div>
+              <div class="form-group full">
+                <div class="hint-box" id="resAvailabilityHint" style="margin-bottom:0;">
+                  Memeriksa ketersediaan meja untuk jadwal pilihan Anda...
+                </div>
+              </div>
+              <div class="form-group full">
+                <button type="submit" class="btn btn-dark" style="width:100%;">Konfirmasi Reservasi</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIWAYAT, FAVORIT & LAPORAN KOMPLAIN / DARURAT -->
+    <section class="section" id="riwayat">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Area Pengunjung</div>
+            <h2 class="section-title">Riwayat, Favorit & Laporan</h2>
+            <p class="section-desc">Kelola tiket aktif, jadwal reservasi meja, daftar wahana favorit, dan kirim laporan komplain atau darurat.</p>
+          </div>
+          <div id="visitorBannerCta"></div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-vtab="tiket">Riwayat Tiket</button>
+          <button type="button" class="tab-btn" data-vtab="reservasi">Riwayat Reservasi</button>
+          <button type="button" class="tab-btn" data-vtab="favorit">Wahana Favorit</button>
+          <button type="button" class="tab-btn" data-vtab="laporan">Laporan Komplain / Darurat</button>
+        </div>
+
+        <div id="vtabPanel"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <a href="#beranda" class="brand" style="margin-bottom:14px;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 17L9 7L12 13L15 7L20 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="5" r="2" fill="#dcff65"/>
+              </svg>
+            </span>
+            Domorefun
+          </a>
+          <p style="font-size:0.88rem;line-height:1.6;max-width:300px;">
+            Transformasi digital dari aplikasi bahasa C <strong>TE5006_Kelompok1_Domorefun</strong> menjadi website modern yang mudah diakses semua orang.
+          </p>
+        </div>
+
+        <div>
+          <h4>Pengunjung</h4>
+          <ul>
+            <li><a href="#wahana">Cari & Status Wahana</a></li>
+            <li><a href="#tiket">Tiket Dofun & Timed Entry</a></li>
+            <li><a href="#makan">Reservasi Tempat Makan</a></li>
+            <li><a href="#riwayat">Riwayat & Favorit</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Layanan</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" id="footerOpenLaporan">Laporan Komplain/Darurat</button></li>
+            <li><button type="button" class="footer-link-btn" id="footerOpenLogin">Login Pengunjung</button></li>
+            <li><button type="button" class="footer-link-btn" id="footerLoadDemo">Muat Contoh Data Demo</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Operasional</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" id="footerOpenAdmin">Login Admin</button></li>
+            <li><span style="font-size:0.82rem;opacity:0.7;">Demo admin: <code>admin</code> / <code>admin123</code></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Domorefun · TE5006 Kelompok 1</span>
+        <span>Data tersimpan lokal di browser (localStorage) sebagai pengganti file .txt</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================
+       ADMIN PORTAL VIEW
+       =================================================== -->
+  <div id="adminView" class="admin-view hidden">
+    <header class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="brand-mark dark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17L9 7L12 13L15 7L20 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="5" r="2" fill="#dcff65"/>
+          </svg>
+        </span>
+        <div>
+          <strong style="font-size:1rem;letter-spacing:-0.02em;display:block;line-height:1.1;">Domorefun Admin</strong>
+          <span style="font-size:0.74rem;color:var(--muted);">Panel Operasional Wahana & Layanan</span>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" id="btnAdminLoadDemo">Muat Data Demo</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnBackToSite">Lihat Website</button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnAdminLogout">Logout Admin</button>
+      </div>
+    </header>
+
+    <div class="admin-shell">
+      <aside class="admin-sidebar" aria-label="Menu Admin">
+        <button type="button" class="admin-nav-btn active" data-atab="pendapatan">📊 Pendapatan Harian</button>
+        <button type="button" class="admin-nav-btn" data-atab="wahana">🎢 Kelola Wahana</button>
+        <button type="button" class="admin-nav-btn" data-atab="validasi">🎟️ Validasi Tiket</button>
+        <button type="button" class="admin-nav-btn" data-atab="laporan">🚨 Kelola Laporan</button>
+        <button type="button" class="admin-nav-btn" data-atab="restoran">🍽️ Tempat Makan</button>
+        <button type="button" class="admin-nav-btn" data-atab="reservasi">📅 Kelola Reservasi</button>
+        <button type="button" class="admin-nav-btn" data-atab="favorit">🏆 Wahana Terfavorit</button>
+      </aside>
+
+      <main class="admin-main" id="adminMain"></main>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       AUTH MODAL (LOGIN / REGISTER / ADMIN)
+       =================================================== -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeAuthModal" aria-label="Tutup">×</button>
+      <div class="eyebrow" id="authModalEyebrow">Akses Domorefun</div>
+      <h3 id="authModalTitle" style="font-size:1.45rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:18px;">Masuk Pengunjung</h3>
+
+      <div class="mode-switch" id="authTabs" style="margin-bottom:18px;">
+        <button type="button" class="mode-btn active" data-authmode="login">Login</button>
+        <button type="button" class="mode-btn" data-authmode="register">Registrasi</button>
+      </div>
+
+      <div id="authError" class="alert-inline error hidden"></div>
+      <div id="authHint" class="hint-box hidden"></div>
+
+      <!-- Visitor Login -->
+      <form id="formLoginVisitor" class="form-grid" novalidate>
+        <div class="form-group full">
+          <label class="form-label" for="loginUser">Username</label>
+          <input type="text" id="loginUser" class="form-control" placeholder="Masukkan username" required />
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="loginPass">Password</label>
+          <input type="password" id="loginPass" class="form-control" placeholder="Masukkan password" required />
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-dark" style="width:100%;">Login Pengunjung</button>
+        </div>
+        <div class="form-group full">
+          <button type="button" class="btn btn-outline btn-sm btn-normal" id="btnQuickDemoVisitor" style="width:100%;">
+            Coba cepat dengan akun demo (budi / 123)
+          </button>
+        </div>
+      </form>
+
+      <!-- Visitor Register -->
+      <form id="formRegisterVisitor" class="form-grid hidden" novalidate>
+        <div class="form-group full">
+          <label class="form-label" for="regNama">Nama Lengkap</label>
+          <input type="text" id="regNama" class="form-control" placeholder="Nama lengkap Anda" required />
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="regUser">Username</label>
+          <input type="text" id="regUser" class="form-control" placeholder="Pilih username unik" required />
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="regPass">Password</label>
+          <input type="password" id="regPass" class="form-control" placeholder="Buat password" required />
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-lime" style="width:100%;">Daftar Sekarang</button>
+        </div>
+      </form>
+
+      <!-- Admin Login -->
+      <form id="formLoginAdmin" class="form-grid hidden" novalidate>
+        <div class="form-group full">
+          <label class="form-label" for="adminUser">Username Admin</label>
+          <input type="text" id="adminUser" class="form-control" placeholder="admin" required />
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="adminPass">Password Admin</label>
+          <input type="password" id="adminPass" class="form-control" placeholder="admin123" required />
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-dark" style="width:100%;">Login Admin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       E-TICKET DETAIL / RECEIPT MODAL
+       =================================================== -->
+  <div id="ticketModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Detail E-Ticket">
+    <div class="modal-card" style="max-width:440px;">
+      <button type="button" class="modal-close" id="closeTicketModal" aria-label="Tutup">×</button>
+      <div id="printTicketArea"></div>
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button type="button" class="btn btn-outline btn-sm" id="btnCopyTicketCode" style="flex:1;">Salin Kode</button>
+        <button type="button" class="btn btn-dark btn-sm" id="btnPrintTicket" style="flex:1;">Cetak E-Ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       CONFIRM MODAL
+       =================================================== -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Konfirmasi aksi">
+    <div class="modal-card" style="max-width:420px;">
+      <button type="button" class="modal-close" id="closeConfirmModal" aria-label="Tutup">×</button>
+      <div class="eyebrow">Konfirmasi</div>
+      <h3 id="confirmTitle" style="font-size:1.3rem;font-weight:700;margin-bottom:8px;">Konfirmasi Tindakan</h3>
+      <p id="confirmMessage" style="font-size:0.9rem;color:var(--muted);line-height:1.55;margin-bottom:22px;"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn btn-outline btn-sm" id="btnConfirmCancel">Batal</button>
+        <button type="button" class="btn btn-lime btn-sm" id="btnConfirmOk">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
